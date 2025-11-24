@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мой первый сайт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Привет! Это мой первый сайт</h1>
+
+    <div class="duck-wrapper">
+      <img src="уточка.png" class="duck" alt="Уточка">
+      <div class="quack">Кря-кря 🦆</div>
+    </div>
+
+    <!-- Вылетающие уточки (все ВНУТРИ одного duck-party) -->
+    <div id="duck-party" class="duck-party">
+      <div class="fly-duck">
+        <img src="маленькая уточка.png" class="mini-duck">
+        <span class="quack-text">КРЯК!</span>
+      </div>
+
+      <div class="fly-duck delay-1">
+        <img src="маленькая уточка.png" class="mini-duck">
+        <span class="quack-text">КРЯК!</span>
+      </div>
+
+      <div class="fly-duck delay-2">
+        <img src="маленькая уточка.png" class="mini-duck">
+        <span class="quack-text">КРЯК!</span>
+      </div>
+
+      <div class="fly-duck delay-3">
+        <img src="маленькая уточка.png" class="mini-duck">
+        <span class="quack-text">КРЯК!</span>
+      </div>
+
+      <div class="fly-duck delay-4">
+        <img src="маленькая уточка.png" class="mini-duck">
+        <span class="quack-text">КРЯК!</span>
+      </div>
+
+      <div class="fly-duck delay-5">
+        <img src="маленькая уточка.png" class="mini-duck">
+        <span class="quack-text">КРЯК!</span>
+      </div>
+    </div>
+
+    <p class="intro">Я учусь кодить и делать сайты.</p>
+
+    <h2>Мои цели как будущего программиста:</h2>
+    <ul>
+      <li>Научиться делать красивые сайты</li>
+      <li>Понять, как работают сервера</li>
+      <li>Зарабатывать на своих проектах</li>
+    </ul>
+
+<div class="container">
+  <h1>Конечно, цели большие, но этот сайт — мой первый шаг!</h1>
+  <p>И я уже делаю крутые вещи: анимации, уточек, сайт в интернете!<p class="ps-text"> P.S. нажми на <span id="duck-trigger">уточку</span></p>
+</p>
+</div>
+
+<!-- Уточки, которые вылетают хаотично снизу -->
+<div id="duck-launcher">
+  <div class="fly-duck">
+    <img src="маленькая уточка.png" class="mini-duck">
+    <span class="quack-text">КРЯК!</span>
+  </div>
+  <div class="fly-duck">
+    <img src="маленькая уточка.png" class="mini-duck">
+    <span class="quack-text">КРЯК!</span>
+  </div>
+  <div class="fly-duck">
+    <img src="маленькая уточка.png" class="mini-duck">
+    <span class="quack-text">КРЯК!</span>
+  </div>
+  <div class="fly-duck">
+    <img src="маленькая уточка.png" class="mini-duck">
+    <span class="quack-text">КРЯК!</span>
+  </div>
+  <div class="fly-duck">
+    <img src="маленькая уточка.png" class="mini-duck">
+    <span class="quack-text">КРЯК!</span>
+  </div>
+</div>
+
+<script>
+  const mainDuck = document.querySelector('.duck-wrapper');
+  const flyDucks = document.querySelectorAll('#duck-launcher .fly-duck');
+
+  mainDuck.addEventListener('click', () => {
+    flyDucks.forEach(duck => {
+      // случайное смещение по X: влево/вправо
+      const dx = (Math.random() - 0.5) * 600;      // от -300 до +300 пикселей
+      // случайная высота полёта
+      const up = 220 + Math.random() * 200;        // от 220 до 420 пикселей
+
+      // передаём значения в CSS-переменные
+      duck.style.setProperty('--dx', dx + 'px');
+      duck.style.setProperty('--up', up + 'px');
+
+      // перезапускаем анимацию
+      duck.classList.remove('animate');
+      void duck.offsetWidth; // "магия" перезапуска
+      duck.classList.add('animate');
+    });
+  });
+</script>
+
+  <!-- тут твой <script> ... -->
+
+  <div id="no-quack">
+    <div class="no-quack-inner">
+      <div class="no-quack-text">Я не буду крякать</div>
+      <img src="Утка не крякает.png" class="no-quack-img" alt="Я не буду крякать">
+    </div>
+  </div>
+
+  <script>
+  const trigger = document.getElementById('duck-trigger'); // слово "уточку"
+  const noQuack = document.getElementById('no-quack');
+
+  trigger.addEventListener('click', () => {
+    noQuack.classList.remove('show');
+    void noQuack.offsetWidth;  // перезапуск анимации
+    noQuack.classList.add('show');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+/* Общие настройки */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Фон страницы и шрифт */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #fce38a, #f38181);
+  color: #222;
+}
+
+/* Белый блок по центру */
+.container {
+  max-width: 800px;
+  margin: 40px auto;          /* сверху/снизу 40px, по бокам авто = по центру */
+  padding: 30px 40px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Заголовок */
+h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+/* Подзаголовок */
+h2 {
+  font-size: 24px;
+  margin: 30px 0 15px;
+}
+
+/* Описательный текст */
+.intro {
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+/* Уточка */
+.duck-wrapper {
+  position: relative;
+  width: fit-content;
+  margin: 20px auto;   /* по центру */
+}
+
+.duck {
+  display: block;
+  width: 250px;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.duck:hover {
+  transform: scale(1.08);
+}
+
+.quack {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.duck-wrapper:hover .quack {
+  opacity: 1;
+}
+
+/* Список */
+ul {
+  margin-left: 20px;
+}
+
+li {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+/* Стая уточек снизу */
+.duck-party {
+  margin-top: 20px;
+  display: none;                 /* по умолчанию скрыто */
+  justify-content: center;
+  gap: 20px;
+}
+
+.duck-party.show {
+  display: flex;                 /* показываем, когда класс .show добавлен */
+}
+
+/* Маленькие уточки */
+.mini-duck {
+  width: 80px;
+  animation: quack-bounce 0.8s infinite alternate;
+}
+
+/* Уточки, вылетающие снизу экрана хаотично */
+#duck-launcher {
+  position: fixed;
+  bottom: -120px;              /* спрятаны ниже экрана */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 40px;
+  pointer-events: none;        /* чтобы не мешали кликам */
+  z-index: 100;                /* поверх всего */
+}
+
+.fly-duck {
+  position: relative;
+  --dx: 0px;                   /* горизонтальное смещение (зададим из JS) */
+  --up: 250px;                 /* высота полёта (тоже из JS) */
+}
+
+.mini-duck {
+  width: 80px;
+  opacity: 0;
+  transform: translateY(0) translateX(0) scale(0.7);
+}
+
+.quack-text {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px) scale(0.5);
+  opacity: 0;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* медленная анимация полёта */
+.fly-duck.animate .mini-duck {
+  animation: duck-fly 2.5s ease-out forwards;
+}
+
+/* анимация текста "КРЯК!" */
+.fly-duck.animate .quack-text {
+  animation: quack-pop 2.5s ease-out forwards;
+}
+
+/* сам полёт: вверх и в сторону, с лёгким "подпрыгиванием" */
+@keyframes duck-fly {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) translateX(0) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(calc(-0.3 * var(--up)))
+               translateX(calc(0.3 * var(--dx)))
+               scale(1.05);
+  }
+  60% {
+    transform: translateY(calc(-0.8 * var(--up)))
+               translateX(calc(0.8 * var(--dx)))
+               scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--up)))
+               translateX(var(--dx))
+               scale(0.95);
+  }
+}
+
+/* "вылетающий" текст КРЯК */
+@keyframes quack-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(15px) scale(0.3);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-25px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-35px) scale(0.9);
+  }
+}
+
+.ps-text {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+#duck-trigger {
+  color: #ff7a00;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+
+#duck-trigger:hover {
+  color: #ff4b00;
+}
+
+/* P.S. текст */
+.ps-text {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+#duck-trigger {
+  color: #ff7a00;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+
+#duck-trigger:hover {
+  color: #ff4b00;
+}
+
+/* Пасхалка в стиле Toasty */
+#no-quack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(150%);          /* спрятано за экраном справа */
+}
+
+.no-quack-inner {
+  display: flex;
+  flex-direction: column;               /* текст над уткой */
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.no-quack-img {
+  width: 160px;
+}
+
+.no-quack-text {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px 14px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+/* когда показываем пасхалку */
+#no-quack.show {
+  animation: no-quack-toast 2.4s ease-out forwards;
+}
+
+@keyframes no-quack-toast {
+  0% {
+    opacity: 0;
+    transform: translateX(150%);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(0);          /* выехал в кадр */
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(0);          /* немного побыл */
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(150%);       /* уехал обратно */
+  }
+}
